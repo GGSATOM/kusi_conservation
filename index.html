@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Conversation Quiz - Grade 9 SMP</title>
+    <!-- Tailwind CSS untuk Desain Premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-slate-50 to-emerald-50 min-h-screen flex items-center justify-center p-4 font-sans antialiased">
+
+    <!-- Wrapper Kartu Utama -->
+    <main class="w-full max-w-2xl bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 transition-all duration-300">
+        
+        <!-- ================= HALAMAN AWAL (START SCREEN) ================= -->
+        <section id="start-screen" class="text-center space-y-6 py-4">
+            <div class="inline-flex p-3 bg-emerald-50 text-emerald-600 rounded-2xl">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+            </div>
+            <div class="space-y-2">
+                <h1 class="text-3xl font-extrabold text-slate-800 tracking-tight">English Conversation Quiz</h1>
+                <p class="text-slate-500 max-w-md mx-auto">Latihan soal ungkapan harian (Congratulating, Agreement/Disagreement, & Stating Purpose) untuk kelas 9 SMP.</p>
+            </div>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 max-w-md mx-auto text-sm text-amber-800 text-left space-y-1">
+                <span class="font-bold block">🚨 Aturan Kuis:</span>
+                <p>Kuis ini hanya bisa dikerjakan <b>1 kali</b>. Pembahasan mendalam akan muncul langsung di bawah soal sesaat setelah kamu memilih jawaban.</p>
+            </div>
+            <button id="start-btn" class="w-full sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3.5 rounded-xl transition-all duration-200 transform hover:-translate-y-0.5 shadow-lg shadow-emerald-100 cursor-pointer focus:outline-none">
+                Start Quiz
+            </button>
+        </section>
+
+        <!-- ================= HALAMAN PERTANYAAN (QUESTION SCREEN) ================= -->
+        <section id="question-screen" class="hidden space-y-5">
+            <!-- Indikator -->
+            <div class="flex justify-between items-center pb-4 border-b border-slate-100 text-sm font-semibold tracking-wide">
+                <span id="progress" class="text-slate-400 bg-slate-50 px-3 py-1.5 rounded-lg">Question 1 of 5</span>
+                <span id="score-live" class="text-emerald-600 bg-emerald-50 px-3 py-1.5 rounded-lg">Score: 0</span>
+            </div>
+
+            <!-- Teks Dialog / Soal -->
+            <div id="question-text" class="text-base md:text-lg font-bold text-slate-800 leading-relaxed pt-2">
+                <!-- Di-inject oleh JS -->
+            </div>
+
+            <!-- Pilihan Opsi -->
+            <div id="options-container" class="space-y-3 pt-1">
+                <!-- Di-generate oleh JS -->
+            </div>
+
+            <!-- KONTEN INTI: Wadah Pembahasan Per Soal (Awalnya Tersembunyi) -->
+            <div id="instant-explanation-box" class="hidden p-4 rounded-xl bg-slate-50 border border-indigo-100 text-sm space-y-1 animate-fade-in">
+                <span class="font-bold text-indigo-600 flex items-center gap-1.5">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                    </svg>
+                    Review & Explanation:
+                </span>
+                <p id="instant-explanation-text" class="text-slate-600 leading-relaxed pt-1"></p>
+            </div>
+
+            <!-- Tombol Next -->
+            <div class="pt-2 flex justify-end">
+                <button id="next-btn" class="hidden bg-slate-800 hover:bg-slate-900 text-white font-bold px-6 py-3 rounded-xl transition-all duration-200 flex items-center gap-2 cursor-pointer">
+                    <span>Next Question</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= HALAMAN AKHIR & REKAP (RESULT SCREEN) ================= -->
+        <section id="result-screen" class="hidden text-center space-y-6 py-2">
+            <h2 class="text-3xl font-extrabold text-slate-800">Quiz Completed! 🎉</h2>
+            
+            <div class="py-2">
+                <p class="text-slate-400 text-sm font-semibold uppercase tracking-wider">Final Score</p>
+                <p id="final-score" class="text-7xl font-black text-emerald-600 mt-1">0</p>
+            </div>
+            
+            <p id="result-message" class="text-slate-600 max-w-md mx-auto font-medium text-sm md:text-base leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100"></p>
+            
+            <!-- Tombol restart otomatis disembunyikan permanent di JS jika kuis sudah dikunci -->
+            <button id="restart-btn" class="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-50 font-bold px-8 py-3 rounded-xl transition-all cursor-pointer">
+                Try Again
+            </button>
+
+            <!-- Rekap Seluruh Pembahasan di Akhir Halaman -->
+            <div class="text-left pt-6 border-t border-slate-200 mt-8">
+                <h3 class="text-lg font-bold text-slate-800 mb-4 flex items-center gap-2">
+                    <span class="p-1 bg-emerald-100 text-emerald-700 rounded">📚</span> All Explanations:
+                </h3>
+                <div id="discussion-container" class="space-y-4 max-h-[350px] overflow-y-auto pr-2">
+                    <!-- Di-inject otomatis -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
